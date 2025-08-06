@@ -1,10 +1,24 @@
 package Model.Pieces;
 
-public class APiece {
+import Model.Color;
+
+public abstract class APiece {
+    String name;
     int myX;
     int myY;
-    protected APiece(int theX, int theY) {
+    Color myColor;
+    boolean hasMoved;
+    boolean isCaptured;
+    protected APiece(int theX, int theY, Color theColor) {
         myX = theX;
         myY = theY;
+        myColor = theColor;
+        hasMoved = false;
+        isCaptured = false;
+    }
+
+    @Override
+    public String toString() {
+        return name;
     }
 }
